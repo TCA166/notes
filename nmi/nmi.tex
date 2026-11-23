@@ -702,4 +702,58 @@ Jeśli $f_{\max}$ jest maksymalnym przepływem, a $(S_{\min},
 wychodzącej z $S_{\min}$ przepływ jest równy pojemności, a na każdej
 strzałce wchodzącej do $S_{\min}$ przepływ jest równy 0.
 
+\section{Łańcuchy Markowa}
+
+Łańcuch Markowa, to proces, który nie ma długiej pamięci:
+$$
+\mathbb{P}(X_n = S_n | X_0 = S_0, X_1 = S_1, \dots, X_{n - 1} = S_{n
+- 1}) = \mathbb{P}(X_n = S_n | X_{n - 1} = S_{n - 1})
+$$
+
+Będziemy rozważać łańcuchy:
+\begin{itemize}
+  \item O skończonej liczbie stanów
+  \item Homogeniczne
+\end{itemize}
+
+$$
+\Pi^{(t)} = \left[p_{ij} = \mathbb{P}(X_t = j | X_{t - 1} = i)\right]
+$$
+
+$$
+\rho^0 =
+\begin{bmatrix}
+  \mathbb{P}(X_0 = 1), \mathbb{P}(X_0 = 2), \dots, \mathbb{P}(X_0 = s)
+\end{bmatrix} \quad \rho^1 = \rho^0 \Pi \quad \rho^n = \rho^0 \Pi^n
+$$
+
+\subsection{Rozkład Stacjonarny}
+
+Rozkładem stacjonarnym łańcucha markowa jest rozkład $\pi$, taki, że:
+$$
+\pi \Pi = \pi
+$$
+Z definicji wektora własnego, możemy też stwierdzić, że $\pi = \ket{1}$.
+
+Dla skończonych łańcuchów Markowa istnieje rozkład stacjonarny. Dla
+nieskończonych to nie takie oczywiste; przykładem klasycznym jest nieskończony
+łańcuch z $\mathbb{P}(X_t = x \pm 1| X_{t - 1} = x) = \frac{1}{2}$.
+
+\subsection{Łańcuchy Ergodyczne}
+
+Łańcuch jest ergodyczny, jeśli:
+\begin{itemize}
+  \item Jest nieprzywiedły (nierozkładalny): $\forall_{i,j} \exists_t
+    p_{ij}^{(t)} > 0 \rightarrow$ da się dojść z każdego wierzchołka
+    do każdego innego
+  \item Jest nieokresowy: $\forall_i r(i) = 1 = \textrm{NWD} \{t :
+    p_{ii}^{(t)} > 0\}$
+\end{itemize}
+
+Jeśli łańcuch markowa jest ergodyczny, to:
+$$
+\lim_{t \to \infty} p_{ij}^t = \pi_j
+$$
+czyli, z czasem ($t \to \infty$), $\rho^t \to \pi$
+
 \end{document}
