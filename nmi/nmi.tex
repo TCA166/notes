@@ -756,4 +756,68 @@ $$
 $$
 czyli, z czasem ($t \to \infty$), $\rho^t \to \pi$
 
+\subsection{Łańcuchy Symetryczne}
+
+Jeśli $\Pi^T = \Pi$, dla $s$ stanów, czyli: $\forall_{i,j} p_{ij} = p_{ji}$, to:
+$$
+\pi =
+\begin{bmatrix} \frac{1}{s} & \frac{1}{s} & \dots & \frac{1}{s}
+\end{bmatrix}
+$$
+
+\subsection{Odwracalne łańcuchy Markowa}
+
+Jeśli będziemy zapisywać wierzchołki spaceru w łańcuchu Markowa,
+dostaniemy ciąg. Dla $t \to \infty$, chcemy, aby aby ten ciąg był
+nierozróżnialny, od odwróconej wersji. Łańcuchy, dla których to prawda, nazywamy
+odwracalnymi.
+
+Jeżeli, dla pewnego $\pi'$ mamy:
+$$
+\forall_{i,j} \pi_i' p_{i,j} = \pi_j' p_{j,i}
+$$
+to wektor $\pi$ zdefiniowany wzorem:
+$$
+\pi_i = \frac{\pi_i'}{\sum_i \pi_i'}
+$$
+jest stanem stacjonarnym i ten łańcuch nazywamy odwracalnym.
+
+\begin{examplebox}
+  Rozważmy algorytm na generowanie zbioru niezależnego $S$:
+  \begin{enumerate}
+    \item Rzucamy monetą $M$
+    \item Wybieramy losowo wierzchołek $v \in V$
+    \item Jeżeli $M = 0$ to $S \cup \{v\}$
+    \item Jeżeli $M = 1$ to $S \setminus \{v\}$
+    \item Zacznij od początku
+  \end{enumerate}
+  Ten algorytm jest ergodycznym łańcuchem Markowa.
+  $$
+  P_{S, S \cup \{v\}} = \frac{1}{2} \cdot \frac{1}{n} = P_{S \cup
+  \{v\}, S} = \frac{1}{2} \cdot \frac{1}{n}
+  $$
+  Ponieważ te prawdopodobieństwa są równe, to łańcuch jest
+  symetryczny i co za tym idzie, odwracalny.
+
+  Co ciekawe, modyfikacja tego algorytmu, w której byśmy modyfikowali losowo
+  zbiór, zapewniając, że zbiór jest niezależny, już nie byłby odwracalny.
+\end{examplebox}
+
+\begin{examplebox}
+  Rozważmy losowe błądzenie na grafie $G$. Naturalnie, taki proces jest też
+  łańcuchem Markowa.
+  $$
+  p_{i,j} =
+  \begin{cases} \frac{1}{\deg(i)}& \{i, j\} \in E \\
+    0 &  \{i, j\} \notin E
+  \end{cases}
+  $$
+  Proces ten jest nieprzywiedły jeśli $G$ jest spójne, oraz nieokresowe, jeśli
+  $G$ nie jest dwudzielne. Jeśli $G$ jest dwudzielne to nie może zawierać
+  nieparzystego cyklu, a to jest konieczne do nieokresowości.
+  $$
+  \pi_i = \frac{\deg(i)}{2|E|}
+  $$
+\end{examplebox}
+
 \end{document}
