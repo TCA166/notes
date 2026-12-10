@@ -820,4 +820,138 @@ jest stanem stacjonarnym i ten łańcuch nazywamy odwracalnym.
   $$
 \end{examplebox}
 
+\section{Czas Mieszania}
+
+Jeśli łańcuch jest ergodyczny, to wiemy, że po pewnym czasie dojdzie do rozkładu
+ergodycznego. W pewnym sensie, zapomina on gdzie zaczęliśmy. Ale, jak szybko
+ten proces następuje?
+$$
+\ket{t} \stackrel{t \to \infty}{\rightarrow} \pi
+$$
+
+\subsection{Metryki}
+
+Jeśli chcemy mierzyć czas zbiegania do rozkładu stacjonarnego, potrzebujemy
+mieć metrykę odległości rozkładów.
+$$
+d_\textrm{TV}(\rho_t, \pi) = \max_{A \subseteq S} |\pi(A) -
+\rho_t(A)| = \frac{1}{2} \sum_{s \in S} |\pi_s - \rho_t(s)| \leq 1
+$$
+Metryka $d_\textrm{TV}$ jest ekwiwalentna do $L_1$, czyli manhattańskiej.
+
+$$
+d(t) = \max_{i \in S} d_\textrm{TV} (\pi, \rho_t[i]) = \sum_{s \in S}
+|\pi_s - \rho_t[i](s)|
+$$
+$$
+\overline{d}(s) = \max_{i,j \in S} d_\textrm{TV} (\rho_t[i],
+\rho_t[j]) = \sum_{s \in S} |\rho_t[i](s) - \rho_t[j](s)|
+$$
+
+\subsection{Twierdzenie}
+
+$$
+d(t) \leq \overline{d}(t) \leq 2d(t) \quad \overline{d}(t_1 + t_2)
+\leq \overline{d}(t_1) \overline{d}(t_2)
+$$
+
+Czasem mieszania nazywamy liczbę $\tau$:
+$$
+\tau = \min_t \left(\overline{d}(t) \leq \frac{1}{e}\right)
+$$
+
+$$
+d(t) \leq \overline{d}(t) \leq \exp\left(-\frac{t}{\tau}\right)
+$$
+
+\subsection{Sprzęganie}
+
+Solidnym sposobem mierzenia czasu mieszania w grafie, jest rozważenie
+sprzęgnięcia dwóch instancji błądzenia po grafie, i mierzenie jak szybko
+nasze tokeny się spotkają w grafie. Cały trik polega na zapewnieniu, tego, że
+się tokeny spotkają w grafie.
+
+\begin{examplebox}
+  Rozważmy błądzenie losowe na kostce $Q_k$. Gwoli przypomnienia, pozycja na
+  kostce jest dana przez ciąg binarny długości $k$, gdzie jeśli pozycja
+  $a$ różni się od pozycji $b$ jednym bitem ($d_1(a, b) = 1$), to są one
+  pozycjami sąsiednimi.
+
+  Błądzenie nasze określamy jako leniwe, albowiem jest $\frac{1}{2}$ szans, że
+  stoimy, i $\frac{1}{2}$, że idziemy. Zatem, w kroku $i$, jeśli wyrzucimy
+  ruch, wybieramy dowolny bit i go flipujemy.
+
+  Sprzęganie dwóch instancji takiego łańcucha, polega na równoczesnym
+  prowadzeniu dwóch błądzeń, i zapewnianiu takich im wyników rzutów, aby
+  dystans malał; $d(a, b) \to 0$.
+
+  $T_{ij}$ - czas po którym żetony się spotkają, $T_k$ - czas
+  potrzebny aby etykiety rózniły się na $k$ pozycjach, jeśli różnią
+  się na $k + 1$ pozycjach.
+  $$
+  T_{ij} \leq T_{n - 1} + T_{n - 2} + \dots + T_0
+  $$
+  $$
+  \mathbb{P}(T_k = 1) = \frac{k + 1}{n} \quad \mathbb{P}(T_k = r) =
+  \frac{k + 1}{n} \left(1 - \frac{k + 1}{n}\right)^{r - 1}
+  $$
+  $$
+  \mathbb{E}T_k = \frac{n}{k + 1} \quad \mathbb{E} T_{ij} \leq
+  \sum_{k = D}^{n - 1} \frac{n}{k + 1} = n \sum_{j = 1}^n \frac{1}{j}
+  \leq n \ln n
+  $$
+  $$
+  \tau \leq e \mathbb{E} T_{ij} \leq e n \ln n \quad
+  \mathbb{P}(T_{ij} \geq e n \ln n) \leq \frac{\mathbb{E} T_{ij}}{e n
+  \ln n} = \frac{1}{e}
+  $$
+\end{examplebox}
+
+\subsubsection{Lemat o sprzęganiu}
+
+Jeśli uda się zdefiniować funkcję odległości $\beta$ między stanami łańcucha
+markowa przyjmującą wartości całkowite i znajdziemy sprzęganie łańcuchów markowa
+$(M[i], M[j])$ takie, że:
+$$
+\mathbb{E} \beta(X_1[i], X_1[j]) \leq \kappa \beta (i,j)
+$$
+dla pewnej $\kappa < 1$ to $\overline{d}(t) \leq \kappa^t W$, gdzie:
+$$
+W = \max_{i,j} \beta(i,j) \quad \tau \leq \frac{1 + \ln
+W}{\ln(\frac{1}{\kappa})}
+$$
+$X_1[i]$, to pierwszy ruch łańcuchu, który startuje w $i$.
+
+\subsubsection{Tasowanie}
+
+\begin{examplebox}
+  Tasujemy karty, wykonując transpozycję kart $i$, $j$. Aby
+  zdefiniować sprzężenie, musimy określić $d(a, b)$, oraz strategię sprzężenia,
+  czyli to w jaki sposób nasze $(M[a], M[b])$, będą wybierać $i$, $j$.
+
+  \vspace{1em}
+  $d(a, b)$ - ilość niezgodnych kart; to określa naszą $\beta$ w lemacie.
+  Sprzężenie definiujemy tak, że najpierw losujemy $i$ jako pozycję
+  na stosie, potem losujemy $j$ jako pozycję danego typu karty. W pewnym sensie;
+  losujemy parę (pozycja, karta). Na przykład: (2, król kier). Taka strategia
+  losowania zapewnia, że nasze $d(a, b)$ zawsze będzie maleć.
+
+  $$
+  \mathbb{P}(D = d - 1 | D = d) \geq \frac{d^2}{n^2}
+  $$
+  bo jest więcej sposobów na których obydwie instancje gry mogą zgodnie zamienić
+  karty.
+
+  $$
+  \mathbb{E} T_d \leq \frac{n^2}{d^2} \quad \mathbb{E} T_{ij} \leq
+  \sum_{d = 2}^n \frac{n^2}{d^2} = n^2 \sum_{d = 2}^{n} \frac{1}{d^2}
+  \leq n^2 \frac{\pi^2}{6}
+  $$
+  zatem:
+  $$
+  \mu = O(n^2)
+  $$
+
+\end{examplebox}
+
 \end{document}
