@@ -951,7 +951,151 @@ $X_1[i]$, to pierwszy ruch łańcuchu, który startuje w $i$.
   $$
   \mu = O(n^2)
   $$
-
 \end{examplebox}
+
+\begin{examplebox}
+  Rozważmy tasowanie, w którym losujemy kartę $i$ i umieszczamy ją na
+  wierzchu stosu.
+
+  \vspace{1em}
+  Wyobraźmy sobie, sytuację, w której wiemy, że wylosowaliśmy po każdej karcie
+  ze stosu chociaż raz. Wtedy, stworzona permutacja kart jest
+  równomiernie losowa. Korzystając z tej wiedzy, możemy stworzyć strategię
+  sprzężenia dla tego tasowania. Wystarczy, że będziemy w obydwu instancjach
+  gry losować tą samą kartę, danego typu, tak długo jak to jest konieczne.
+  Wiemy, że jak wylosujemy każdą kartę ze stosu chociaż raz, to nasze
+  instancje gry będą zgodne, albowiem obydwa będą przy rozkładzie stacjonarnym.
+  Równocześnie wiemy, że odległość naszych rozkładów może tylko
+  maleć, albowiem losujemy tą samą kartę w obydwu instancjach gry i
+  dalej losujemy losowo; jest to zatem poprawna strategia sprzężenia.
+
+  $$
+  \mathbb{E} T_{ij} = 1 + \frac{n}{n - 1} + \frac{n}{n - 2} + \dots +
+  n = n \sum_{i = 1}^n \frac{1}{i} \sim O(n \ln n)
+  $$
+\end{examplebox}
+
+\section{Kody}
+
+Dla danego alfabetu $Q$, chcemy stworzyć kod, który pozwoli na
+wykrycie i korekcję błędów. Błąd, dla komunikatu $\ket{x}$ i
+$\ket{y}$, definiujemy:
+$$
+d(x, y) = |\{i : x_i \neq y_i\}|
+$$
+Promień $r(C)$ kodu $C$ definiujemy jako:
+$$
+r(C) = \min_{x, y \in C} d(x, y)
+$$
+Intuicyjnie, jest to minimalna odległość między dwoma kodami, mierzenie $r(C)$
+pozwala zatem określić ile błędów możemy wykryć i ile możemy skorygować, bo
+kod pozwala na "bufor" błędów który toleruje zanim losowy błąd
+natrafi na inny symbol.
+
+\begin{examplebox}
+  Kodowanie binarne cyfr; $(6)_{10} = (011)_2$, ma promień $r(C) = 1$,
+  bo minimalna odległość między dwoma kodami to $1$. Zmiana jednego bitu
+  w kodzie, niezależnie od symbolu, jest nie do wykrycia.
+\end{examplebox}
+
+\subsection{Kod Doskonały}
+
+Jeśli kod $C$ ma promień $r(C) = 2t + 1$, oraz:
+$$
+|C| \cdot \sum_{i=0}^{t} \binom{n}{i} (q - 1)^i \leq q^n
+$$
+to kod $C$ nazywamy doskonałym.
+
+\subsection{Kody Liniowe}
+
+Zdefiniujmy alfabet $Q$, jako ciało skończone $\mathbb{F}_q$. $q$ musi być
+potęgą liczby pierwszej. Kod $C \subseteq \mathbb{F_q}$, o wymiarze
+$k$ i długości $n$, nazywamy kodem liniowym $[n, k]$, jeśli ma macierz
+generującą.
+
+Jeśli ma macierz generująca, to oznacza, że każdy symbol w $C$, jest kombinacją
+liniową wektorów bazowych w macierzy generującej $G$; $C = \{a^TG: a
+\in Q^k\}$. To też oznacza, że
+wektory w $G$ muszą być liniowo niezależne. $G \in \mathbb{F}_q^{n \times k}$.
+
+\begin{examplebox}
+  $$
+  Q = \mathbb{F}_3 \quad G =
+  \begin{bmatrix}
+    1 & 0 & 2 & 1 \\
+    0 & 1 & 1 & 1
+  \end{bmatrix}
+  $$
+  $$
+  G =
+  \begin{bmatrix}
+    1 & 1 & 0 & 2 \\
+    2 & 0 & 1 & 2
+  \end{bmatrix}
+  $$
+\end{examplebox}
+
+Macierz generująca ma postać normalną, jeśli $G = \left[I_k, P\right]$. Macierz
+parzystości to macierz $H$ o wymiarze $(n - k) \times n$, która
+spełnia warunek $GH^T = 0$.
+
+\begin{examplebox}
+  $$
+  GH^T =
+  \begin{bmatrix}
+    1 & 0 & 2 & 1 \\
+    0 & 1 & 1 & 1
+  \end{bmatrix}
+  \begin{bmatrix}
+    1 & 2 \\
+    2 & 2 \\
+    1 & 0 \\
+    0 & 1
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+    0 & 0 \\
+    0 & 0
+  \end{bmatrix}
+  $$
+\end{examplebox}
+
+$$
+\forall_{a \in Q^k} a^TGH^T = a^T \cdot 0 = 0
+$$
+Jeżeli $G$ jest postaci normalnej, to $H = \left[-P^T, I_{n - k}\right]$.
+
+\subsubsection{Kod ASCII}
+
+Zakładając, kod ASCII z bitem parzystości na ostatniej pozycji, mamy
+kod $[8, 7]$ dla $Q = \mathbb{F}_2$.
+
+\begin{examplebox}
+  $n = 8$, bo ASCII jest zdefiniowany na bajcie. $k = 7$, bo jeden bit nie
+  przenosi informacji; jest 7 wektorów bazowych w macierzy generującej.
+  $$
+  G =
+  \begin{bmatrix}
+    1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+    0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 \\
+    0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
+    0 & 0 & 0 & 1 & 0 & 0 & 0 & 1 \\
+    0 & 0 & 0 & 0 & 1 & 0 &  0 & 1 \\
+    0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 \\
+    0 & 0 & 0 & 0 & 0 & 0 & 1 & 1
+  \end{bmatrix}
+  \quad H^T =
+  \begin{bmatrix}
+    1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1 \\ 1
+  \end{bmatrix}
+  $$
+\end{examplebox}
+
+\subsubsection{Kod Hamminga}
+
+Każdy kod Hamminga jest kodem liniowym $[n, n-l]$, gdzie $r(C) = 3$.
+$$
+n = \frac{q^l - 1}{q - 1}
+$$
 
 \end{document}
